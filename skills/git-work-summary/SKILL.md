@@ -10,7 +10,11 @@ description: Use when a user asks for a Japanese bullet-point work report from G
 ## 前提と範囲
 
 - Gitリポジトリ、Git 2.37以降、Python 3.10以降、`natural-japanese` が必要。
-- `natural-japanese` は実行環境のスキル一覧から探し、その `SKILL.md` を読む。個人の絶対パスや、このスキルからの相対位置を仮定しない。見つからなければ未導入であることを伝える。Gitの調査は進めてよいが、整文スキルを使ったとは報告しない。
+- `natural-japanese` は次の順で探す。個人の絶対パスや、このスキルからの相対位置を仮定しない。
+  1. スキルを呼び出す道具（Claude CodeのSkillツールなど）の一覧に `natural-japanese` があれば、その道具で読み込む。示された基準フォルダを、以降の `<natural-japanese-dir>` とする。
+  2. 道具が無い、または一覧に無いときは、エージェントのスキル探索先（`~/.claude/skills`、`<project>/.claude/skills`、`~/.agents/skills`、`<project>/.agents/skills` など）に `natural-japanese/SKILL.md` があるかを、シェルの `test -f` や `ls` でパスを指定して確かめる。
+  3. スキルはシンボリックリンクで置かれていることがある（`npx skills add` で、別のフォルダの実体へリンクする場合など）。Globやripgrepなど、リンクをたどらないファイル検索で見つからなくても、未導入とは判断しない。2のようにパスを指定して確かめる。
+  4. ここまでで見つからないときだけ、未導入であることを伝える。Gitの調査は進めてよいが、整文スキルを使ったとは報告しない。
 - 調査は読み取り専用。コミット、ステージ、checkout、fetch、push、ファイル修正や外部サービスへの投稿は、この依頼からは行わない。
 
 ## 1. 対象を決める
